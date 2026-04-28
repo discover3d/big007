@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctrn22xbywcpi"]
+
+[ext_resource type="Script" uid="uid://b0m55m4c6l7cj" path="res://autoloads/database/database.gd" id="1_qg5ub"]
+
+[node name="Database" type="Node" node_paths=PackedStringArray("node_autosave_timer")]
+script = ExtResource("1_qg5ub")
+node_autosave_timer = NodePath("AutosaveTimer")
+
+[node name="AutosaveTimer" type="Timer" parent="."]
+wait_time = 20.0
+ignore_time_scale = true

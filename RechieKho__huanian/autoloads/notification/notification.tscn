@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbv4hg5tb40cp"]
+
+[ext_resource type="Script" uid="uid://cquexyv5l6qcv" path="res://autoloads/notification/notification.gd" id="1_mae1i"]
+
+[node name="Notification" type="CanvasLayer" node_paths=PackedStringArray("node_display_timer", "node_color_display", "node_message_display")]
+layer = 10
+script = ExtResource("1_mae1i")
+node_display_timer = NodePath("DisplayTimer")
+node_color_display = NodePath("PanelContainer/HBoxContainer/ColorRect")
+node_message_display = NodePath("PanelContainer/HBoxContainer/MarginContainer/Label")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -137.0
+offset_top = -58.0
+offset_right = -14.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+metadata/_edit_group_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+color = Color(0.695998, 0.941974, 0.609097, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "Hello world"
+horizontal_alignment = 2
+
+[node name="DisplayTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true

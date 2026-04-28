@@ -1,0 +1,101 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnuapcwx355yu"]
+
+[ext_resource type="Script" uid="uid://bnk5ifyvxmxow" path="res://scenes/app/capabilities_page.gd" id="1_574so"]
+
+[node name="CapabilitiesPage" type="HBoxContainer" node_paths=PackedStringArray("node_capabilities_list", "node_add_trigger", "node_remove_trigger", "node_rank_input", "node_name_input", "node_description_input")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_574so")
+lowest_rank_color = Color(0.129412, 0.14902, 0.180392, 1)
+highest_rank_color = Color(0.25098, 0.266667, 0.298039, 1)
+node_capabilities_list = NodePath("MarginContainer/VBoxContainer/CapabilitiesList")
+node_add_trigger = NodePath("MarginContainer/VBoxContainer/AddTrigger")
+node_remove_trigger = NodePath("MarginContainer/VBoxContainer/RemoveTrigger")
+node_rank_input = NodePath("VBoxContainer/HBoxContainer2/MarginContainer2/RankInput")
+node_name_input = NodePath("VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/NameInput")
+node_description_input = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/DescriptionInput")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Capabilities"
+
+[node name="CapabilitiesList" type="ItemList" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 1
+
+[node name="AddTrigger" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveTrigger" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+disabled = true
+text = "Remove"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="RankInput" type="SpinBox" parent="VBoxContainer/HBoxContainer2/MarginContainer2"]
+layout_mode = 2
+alignment = 1
+prefix = "#"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Capability Name"
+
+[node name="NameInput" type="TextEdit" parent="VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Mighty Strike"
+wrap_mode = 1
+scroll_fit_content_height = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Description"
+
+[node name="DescriptionInput" type="TextEdit" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "A very power strike."
+wrap_mode = 1
+scroll_fit_content_height = true

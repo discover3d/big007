@@ -1,0 +1,92 @@
+[gd_scene load_steps=3 format=3 uid="uid://bj57offbuu033"]
+
+[ext_resource type="Script" uid="uid://cns6rvonlmqnq" path="res://scenes/app/overview_page.gd" id="1_gn27r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_khp2m"]
+font_size = 48
+
+[node name="OverviewPage" type="HBoxContainer" node_paths=PackedStringArray("node_stages_list", "node_challenges_list", "node_challenge_name_display", "node_challenge_description_display", "node_capabilities_list")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gn27r")
+node_stages_list = NodePath("MarginContainer/VBoxContainer/StagesList")
+node_challenges_list = NodePath("MarginContainer2/VBoxContainer/ChallengesList")
+node_challenge_name_display = NodePath("VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/ChallengeNameDisplay")
+node_challenge_description_display = NodePath("VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/ChallengeDescriptionDisplay")
+node_capabilities_list = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/CapabilitiesList")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Stages"
+
+[node name="StagesList" type="ItemList" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Challenges"
+
+[node name="ChallengesList" type="ItemList" parent="MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ChallengeNameDisplay" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Please select the challenge"
+label_settings = SubResource("LabelSettings_khp2m")
+
+[node name="ChallengeDescriptionDisplay" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "The challenge descriptions will be shown here..."
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Required Capabilities"
+
+[node name="CapabilitiesList" type="ItemList" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3

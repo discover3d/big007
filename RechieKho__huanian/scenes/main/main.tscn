@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpig5475c43sd"]
+
+[ext_resource type="Script" uid="uid://bslnm8p5plury" path="res://scenes/main/main.gd" id="1_hyk8p"]
+[ext_resource type="Texture2D" uid="uid://j4dqcm407us" path="res://logo.png" id="2_iuonh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iuonh"]
+font_size = 36
+
+[node name="Main" type="Control" node_paths=PackedStringArray("node_new_file_dialog", "node_open_file_dialog")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hyk8p")
+app_scene_file = "uid://d287ult15dcml"
+node_new_file_dialog = NodePath("NewFileDialog")
+node_open_file_dialog = NodePath("OpenFileDialog")
+
+[node name="NewFileDialog" type="FileDialog" parent="."]
+title = "New File"
+position = Vector2i(0, 36)
+access = 2
+use_native_dialog = true
+
+[node name="OpenFileDialog" type="FileDialog" parent="."]
+auto_translate_mode = 1
+title = "Open a File"
+position = Vector2i(0, 36)
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+use_native_dialog = true
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -11.0
+offset_right = 116.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_iuonh")
+expand_mode = 4
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Huanian Game Meta Designer"
+label_settings = SubResource("LabelSettings_iuonh")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="NewTrigger" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "New"
+
+[node name="OpenTrigger" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Open"
+
+[connection signal="file_selected" from="NewFileDialog" to="." method="_on_new_file_dialog_file_selected"]
+[connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
+[connection signal="pressed" from="Panel/VBoxContainer/NewTrigger" to="NewFileDialog" method="show"]
+[connection signal="pressed" from="Panel/VBoxContainer/OpenTrigger" to="OpenFileDialog" method="show"]

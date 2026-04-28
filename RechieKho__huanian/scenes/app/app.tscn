@@ -1,0 +1,96 @@
+[gd_scene load_steps=6 format=3 uid="uid://d287ult15dcml"]
+
+[ext_resource type="Script" uid="uid://rbbqgxe6k0xv" path="res://scenes/app/app.gd" id="1_rqqxv"]
+[ext_resource type="PackedScene" uid="uid://c4j03ttvtxf7t" path="res://scenes/app/home_page.tscn" id="2_38mom"]
+[ext_resource type="PackedScene" uid="uid://dnuapcwx355yu" path="res://scenes/app/capabilities_page.tscn" id="3_nv05u"]
+[ext_resource type="PackedScene" uid="uid://52hkvf1vsddo" path="res://scenes/app/challenges_page.tscn" id="4_nbc7o"]
+[ext_resource type="PackedScene" uid="uid://bj57offbuu033" path="res://scenes/app/overview_page.tscn" id="5_hesep"]
+
+[node name="App" type="Control" node_paths=PackedStringArray("node_tab_container", "node_overview_tab", "node_overview_page")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rqqxv")
+node_tab_container = NodePath("PanelContainer/MarginContainer/TabContainer")
+node_overview_tab = NodePath("PanelContainer/MarginContainer/TabContainer/Overview")
+node_overview_page = NodePath("PanelContainer/MarginContainer/TabContainer/Overview/OverviewPage")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+tab_alignment = 1
+current_tab = 0
+
+[node name="Home" type="TabBar" parent="PanelContainer/MarginContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HomePage" parent="PanelContainer/MarginContainer/TabContainer/Home" instance=ExtResource("2_38mom")]
+layout_mode = 1
+
+[node name="Capabilities" type="TabBar" parent="PanelContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="CapabilitiesPage" parent="PanelContainer/MarginContainer/TabContainer/Capabilities" instance=ExtResource("3_nv05u")]
+layout_mode = 1
+
+[node name="Challenges" type="TabBar" parent="PanelContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="ChallengesPage" parent="PanelContainer/MarginContainer/TabContainer/Challenges" instance=ExtResource("4_nbc7o")]
+layout_mode = 1
+
+[node name="Overview" type="TabBar" parent="PanelContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="OverviewPage" parent="PanelContainer/MarginContainer/TabContainer/Overview" instance=ExtResource("5_hesep")]
+layout_mode = 1
+
+[node name="About" type="TabBar" parent="PanelContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/TabContainer/About"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/TabContainer/About/MarginContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Huanian Game Meta Designer is made by Richie Kho Hui Huan in Godot Game Engine for pure focus on structuring game content ideas and facilitate game content creation.
+
+Oftentimes, in the process of developing a game, creating content, or making a level is the greatest obstacle, as it dictates the value of each mechanic that you have implemented so far. In so many occurrences, game developers tend to design and implement features head first before thinking about how they will play out in the gameplay that is experienced by the player. This is discouraging when the game features are actually not as useful and fun as it seems when the demo level is created. Sometimes the game feature itself is to blame, but most of the time, the demo level is probably not designed to emphasize the use case of the aforementioned features. When we plan game features in advance of game level, it feels like making a solution without a problem. In the end, the game features, or the capability that is given to the player, are just tools to overcome the puzzle; the puzzle itself is the entity that made up a game. Although the capabilities are important to solve a puzzle, without a puzzle, the capabilities are meaningless.
+
+Designing levels are putting different variations of locks and keys together. Locks in this context are any form of obstacles while keys are any form of solution that overcomes the obstacles. To make the level fun, there must be optimal exposure of discovery of variations of locks and keys. Too much exposure to discovery will cause overwhelm. Imagine when you are just given a big dictionary of foreign language and you are tasked to write a Shakespeare level scripture. You definitely will be overwhelmed; you just don’t know what to do and where to start. Too little exposure to discovery will cause boredom. Now, write your name 100 times (Don’t! Just imagine the task would be enough). There are no new things to discover, just the same stroke again and again. Boring! So, good levels are levels that introduce new problems and corresponding solutions with good pacing.
+
+Do note that fun doesn’t necessarily have locks and keys, just that locks and keys are a really good place to start for making a level. Fun at its core is discovery. This is why discovery and variation are emphasized. You need more variation to have more discovery, which is fun. There is always fun in variations of art and music. However, the fun in pure art and music in game is fleeting; visuals and audios are just super fast to be consumed and achieve complete discovery. We don’t want fleeting fun as it soon becomes boring. So, these are usually auxiliary, such as beautiful background, cool ambient noise, and NPC communication. It is good to have them, but at a requirement that the basis of level design is completed.
+
+As a result, it would be wise to have a library of obstacles and capabilities so game developers can easily grasp on what is available when designing a level, while faciliate more creativity. Huanian Game Meta Designer is a gift to fellow game developer and designer to structure and channel the boundless creativity into your game project."

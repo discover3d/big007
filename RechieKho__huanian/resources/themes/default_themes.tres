@@ -1,0 +1,32 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://c3ioxcoalm3tj"]
+
+[ext_resource type="FontFile" uid="uid://dxrretkuom0x3" path="res://assets/fonts/SourceSerif4.ttf" id="1_t54uc"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_t54uc"]
+color = Color(0.368417, 0.403898, 0.439415, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyhkn"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_gyhkn"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+color = Color(0.368417, 0.403898, 0.439415, 1)
+thickness = 2
+vertical = true
+
+[resource]
+default_font = ExtResource("1_t54uc")
+default_font_size = 32
+HSeparator/constants/separation = 8
+HSeparator/styles/separator = SubResource("StyleBoxLine_t54uc")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+Panel/styles/panel = SubResource("StyleBoxFlat_gyhkn")
+VSeparator/constants/separation = 8
+VSeparator/styles/separator = SubResource("StyleBoxLine_gyhkn")

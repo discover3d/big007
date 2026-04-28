@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4j03ttvtxf7t"]
+
+[ext_resource type="Script" uid="uid://imo5o2h1b0g8" path="res://scenes/app/home_page.gd" id="1_jb47u"]
+
+[node name="HomePage" type="VBoxContainer" node_paths=PackedStringArray("node_title_input", "node_challenges_input", "node_capabilities_input")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_jb47u")
+node_title_input = NodePath("MarginContainer/VBoxContainer/TitleInput")
+node_challenges_input = NodePath("HBoxContainer/MarginContainer2/VBoxContainer/ChallengesInput")
+node_capabilities_input = NodePath("HBoxContainer/MarginContainer3/VBoxContainer/CapabilitiesInput")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Title"
+
+[node name="TitleInput" type="TextEdit" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "A Battling Game"
+scroll_fit_content_height = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Gameplay challenges"
+
+[node name="ChallengesInput" type="TextEdit" parent="HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "The player is in a battle arena. The player should face challenges:
+- New enemies with unique attack and movesets.
+- New battlegrounds."
+wrap_mode = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer3"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer3/VBoxContainer"]
+layout_mode = 2
+text = "Gameplay capabilities"
+
+[node name="CapabilitiesInput" type="TextEdit" parent="HBoxContainer/MarginContainer3/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "The player should gain capabilities:
+- New movements.
+- New Attack styles.
+- New Combo.
+- New Skills.
+- New Items."
+wrap_mode = 1

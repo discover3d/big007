@@ -1,0 +1,146 @@
+[gd_scene load_steps=2 format=3 uid="uid://52hkvf1vsddo"]
+
+[ext_resource type="Script" uid="uid://j47wum1xa4ss" path="res://scenes/app/challenges_page.gd" id="1_mtt5c"]
+
+[node name="ChallengesPage" type="HBoxContainer" node_paths=PackedStringArray("node_challenges_list", "node_challenges_add_trigger", "node_challenges_remove_trigger", "node_name_input", "node_description_input", "node_capabilities_list", "node_capabilities_add_trigger", "node_capabilities_remove_trigger", "node_available_capabilities_popup_panel", "node_available_capabilities_list", "node_available_capabilities_add_trigger")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mtt5c")
+node_challenges_list = NodePath("MarginContainer/VBoxContainer/ChallengesList")
+node_challenges_add_trigger = NodePath("MarginContainer/VBoxContainer/AddTrigger")
+node_challenges_remove_trigger = NodePath("MarginContainer/VBoxContainer/RemoveTrigger")
+node_name_input = NodePath("VBoxContainer/MarginContainer/VBoxContainer/NameInput")
+node_description_input = NodePath("VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DescriptionInput")
+node_capabilities_list = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/CapabilitiesList")
+node_capabilities_add_trigger = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/AddTrigger")
+node_capabilities_remove_trigger = NodePath("VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/RemoveTrigger")
+node_available_capabilities_popup_panel = NodePath("PopupPanel")
+node_available_capabilities_list = NodePath("PopupPanel/MarginContainer/VBoxContainer/AvailableCapabilitiesList")
+node_available_capabilities_add_trigger = NodePath("PopupPanel/MarginContainer/VBoxContainer/AddTrigger")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Challenges"
+
+[node name="ChallengesList" type="ItemList" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AddTrigger" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveTrigger" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+disabled = true
+text = "Remove"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Challenge Name"
+
+[node name="NameInput" type="TextEdit" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Minions"
+wrap_mode = 1
+scroll_fit_content_height = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Description"
+
+[node name="DescriptionInput" type="TextEdit" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "A group of minions that attacks when the player get too close."
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Required Capabilities"
+
+[node name="CapabilitiesList" type="ItemList" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AddTrigger" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveTrigger" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Remove"
+
+[node name="PopupPanel" type="PopupPanel" parent="."]
+title = "Select Capabilities"
+initial_position = 1
+size = Vector2i(800, 700)
+unresizable = false
+borderless = false
+always_on_top = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PopupPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 796.0
+offset_bottom = 696.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PopupPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Select Capability"
+
+[node name="AvailableCapabilitiesList" type="ItemList" parent="PopupPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AddTrigger" type="Button" parent="PopupPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Add"
